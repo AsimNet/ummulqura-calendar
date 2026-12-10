@@ -1,0 +1,18 @@
+# Weekly Composer updates. The cooldown keeps brand-new releases out for a
+# week (two for majors), so a compromised or broken publish has time to be
+# caught upstream before it lands here.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    commit-message:
+      prefix: fix(deps)
+      prefix-development: chore(deps-dev)
+    groups:
+      composer-minor-and-patch:
+        update-types: [minor, patch]
